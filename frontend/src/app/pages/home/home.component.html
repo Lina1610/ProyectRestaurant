@@ -1,0 +1,61 @@
+<section class="hero">
+  <div class="carousel">
+    <div class="slides">
+      <div class="slide" *ngFor="let slide of slides; let i = index" [class.active]="i === currentSlide">
+        <div class="slide-image" [style.backgroundImage]="'url(' + slide.image + ')'"></div>
+        <div class="slide-overlay"></div>
+        <div class="slide-content">
+          <h1>{{ slide.title }}</h1>
+          <p>{{ slide.subtitle }}</p>
+          <div class="slide-buttons">
+            <a routerLink="/menu" class="btn-primary">Ver Menú</a>
+            <a routerLink="/reservacion" class="btn-accent">Reservar Ahora</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <button class="carousel-btn prev" (click)="prevSlide()">❮</button>
+    <button class="carousel-btn next" (click)="nextSlide()">❯</button>
+    
+    <div class="carousel-dots">
+      <button *ngFor="let slide of slides; let i = index" 
+              class="dot" 
+              [class.active]="i === currentSlide"
+              (click)="goToSlide(i)">
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="container">
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔥</div>
+        <h3>Carnes Premium</h3>
+        <p>Sélection de las mejores piezas de carne, preparadas con los métodos más tradiciónales</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🍷</div>
+        <h3>Vinos Seleccionados</h3>
+        <p>Una carta de vinos premium para acompañar cada plato</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👨‍👩‍👧‍👦</div>
+        <h3>Ambiente Familiar</h3>
+        <p>El lugar perfecto para compartir momentos especiales</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="cta">
+  <div class="container">
+    <h2>¿Listo para vivir la experiencia?</h2>
+    <p>Reserva tu mesa y disfruta de los mejores cortes</p>
+    <a routerLink="/reservacion" class="btn-accent">Hacer Reservación</a>
+  </div>
+</section>
